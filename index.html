@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>DAS ERBE - Psychologisches 3D-Horrorspiel</title>
+    <title>DAS ERBE - Psychologischer 3D-Thriller</title>
 
-    <!-- PWA / Vollbild-App Einstellungen -->
+    <!-- PWA / Vollbild-App -->
     <meta name="application-name" content="Das Erbe">
     <meta name="apple-mobile-web-app-title" content="Das Erbe">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#050608">
+    <meta name="theme-color" content="#040508">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2307090d'/%3E%3Ccircle cx='256' cy='220' r='86' fill='%23e2e8f0'/%3E%3Ccircle cx='226' cy='210' r='14' fill='%23090d16'/%3E%3Ccircle cx='286' cy='210' r='14' fill='%23090d16'/%3E%3Cpath d='M232 256q24 14 48 0' stroke='%23991b1b' stroke-width='8' fill='none'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2307090d'/%3E%3Ccircle cx='256' cy='220' r='86' fill='%23e2e8f0'/%3E%3Ccircle cx='226' cy='210' r='14' fill='%23090d16'/%3E%3Ccircle cx='286' cy='210' r='14' fill='%23090d16'/%3E%3Cpath d='M232 256q24 14 48 0' stroke='%23991b1b' stroke-width='8' fill='none'/%3E%3C/svg%3E">
@@ -26,7 +26,7 @@
             height: 100vh;
             height: 100dvh;
             overflow: hidden;
-            background: #040507;
+            background: #030406;
             color: #e2e8f0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             position: fixed;
@@ -34,7 +34,6 @@
         }
         .serif { font-family: 'Georgia', 'Times New Roman', serif; }
 
-        /* 3D Canvas */
         #game-canvas {
             position: fixed;
             inset: 0;
@@ -45,13 +44,22 @@
             z-index: 1;
         }
 
+        /* Kino-Vignette über dem 3D-Bild */
+        #vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.72) 100%);
+        }
+
         /* Startbildschirm & Overlays */
         .screen-overlay {
             position: fixed;
             inset: 0;
             z-index: 40;
-            background: radial-gradient(circle at 50% 35%, rgba(18, 22, 30, 0.86) 0%, rgba(4, 5, 7, 0.97) 85%);
-            backdrop-filter: blur(6px);
+            background: radial-gradient(circle at 50% 35%, rgba(15, 19, 26, 0.85) 0%, rgba(3, 4, 6, 0.98) 85%);
+            backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -73,16 +81,16 @@
             margin-bottom: 14px;
         }
         .game-title {
-            font-size: clamp(34px, 8vw, 56px);
-            letter-spacing: 6px;
+            font-size: clamp(36px, 8vw, 58px);
+            letter-spacing: 7px;
             color: #f8fafc;
-            text-shadow: 0 0 30px rgba(226, 232, 240, 0.25);
+            text-shadow: 0 0 35px rgba(226, 232, 240, 0.25);
             margin-bottom: 10px;
         }
         .story-intro {
-            max-width: 460px;
+            max-width: 470px;
             font-size: 13.5px;
-            line-height: 1.6;
+            line-height: 1.65;
             color: #94a3b8;
             margin-bottom: 24px;
         }
@@ -91,45 +99,44 @@
             flex-direction: column;
             gap: 10px;
             width: 100%;
-            max-width: 290px;
+            max-width: 295px;
         }
         .btn-main {
-            background: #e2e8f0;
+            background: #f1f5f9;
             color: #050608;
             border: none;
             padding: 13px 20px;
             border-radius: 10px;
             font-weight: 800;
             font-size: 14px;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             cursor: pointer;
-            transition: transform 0.12s, background 0.15s;
+            transition: transform 0.12s;
         }
         .btn-main:active { transform: scale(0.97); }
         .btn-sub {
             background: rgba(255, 255, 255, 0.06);
             color: #cbd5e1;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 11px 18px;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
         }
-        .btn-sub:active { background: rgba(255,255,255,0.12); }
 
-        /* Modals (Einstellungen & Ladepunkte) */
+        /* Modals */
         .panel-card {
-            background: #0d1017;
+            background: #0c0f15;
             border: 1px solid rgba(148, 163, 184, 0.25);
             border-radius: 16px;
             padding: 20px;
             width: 100%;
             max-width: 380px;
             text-align: left;
-            box-shadow: 0 24px 60px rgba(0,0,0,0.9);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.92);
         }
-        .panel-card h2 { font-size: 18px; color: #f8fafc; margin-bottom: 14px; letter-spacing: 1px; }
+        .panel-card h2 { font-size: 18px; color: #f8fafc; margin-bottom: 14px; }
         .setting-row {
             display: flex;
             align-items: center;
@@ -150,7 +157,6 @@
             align-items: center;
             justify-content: space-between;
         }
-        .checkpoint-item:hover { border-color: #94a3b8; }
 
         /* IN-GAME HUD */
         #hud {
@@ -171,23 +177,29 @@
         }
         #mission-box {
             background: rgba(5, 7, 10, 0.72);
-            border-left: 3px solid #cbd5e1;
+            border-left: 3px solid #fbbf24;
             backdrop-filter: blur(8px);
-            padding: 8px 12px;
+            padding: 7px 11px;
             border-radius: 6px;
-            max-width: 270px;
+            max-width: 280px;
         }
         #mission-label {
-            font-size: 9.5px;
+            font-size: 9px;
             text-transform: uppercase;
             letter-spacing: 2px;
             color: #94a3b8;
             margin-bottom: 2px;
         }
         #mission-text {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: #f8fafc;
+        }
+        #compass-hint {
+            margin-top: 3px;
+            font-size: 11px;
+            color: #fbbf24;
+            font-weight: 600;
         }
         .hud-controls {
             display: flex;
@@ -208,44 +220,47 @@
             justify-content: center;
         }
 
-        /* Fadenkreuz & Interaktions-Prompt */
+        /* Fadenkreuz & Interaktions-Button */
         #crosshair {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 6px;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.55);
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            transition: transform 0.15s, background 0.15s;
+            transition: all 0.15s;
         }
         #crosshair.active {
-            width: 14px;
-            height: 14px;
-            background: transparent;
-            border: 2px solid #f8fafc;
+            width: 16px;
+            height: 16px;
+            background: rgba(251, 191, 36, 0.25);
+            border: 2px solid #fbbf24;
         }
 
         #interact-btn {
             position: absolute;
-            bottom: 135px;
+            bottom: 132px;
             left: 50%;
             transform: translateX(-50%);
             pointer-events: auto;
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(248, 250, 252, 0.55);
-            color: #f8fafc;
-            padding: 10px 20px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1.5px solid #fbbf24;
+            color: #fef3c7;
+            padding: 11px 22px;
             border-radius: 999px;
             font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.75);
+            font-weight: 800;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.85);
             cursor: pointer;
+            animation: gentlePulse 1.6s infinite;
+        }
+        @keyframes gentlePulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.04); }
         }
 
-        /* Untertitel / Gedanken */
         #subtitle-bar {
             position: absolute;
             bottom: 84px;
@@ -253,12 +268,12 @@
             right: 16px;
             text-align: center;
             font-size: 13.5px;
-            color: #e2e8f0;
-            text-shadow: 0 2px 10px #000, 0 0 4px #000;
+            color: #f1f5f9;
+            text-shadow: 0 2px 10px #000, 0 0 5px #000;
             transition: opacity 0.3s ease;
         }
 
-        /* TOUCH-STEUERUNG: FAHREN (KAPITEL 1) */
+        /* TOUCH-STEUERUNG: AUTOFAHRT */
         #drive-controls {
             position: absolute;
             bottom: max(16px, env(safe-area-inset-bottom));
@@ -274,11 +289,11 @@
             width: 66px;
             height: 66px;
             border-radius: 16px;
-            background: rgba(15, 23, 42, 0.65);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            background: rgba(10, 14, 22, 0.68);
+            border: 1.5px solid rgba(255, 255, 255, 0.24);
             backdrop-filter: blur(6px);
             color: #f8fafc;
-            font-size: 22px;
+            font-size: 20px;
             font-weight: bold;
             display: flex;
             align-items: center;
@@ -286,11 +301,11 @@
             touch-action: none;
         }
         .touch-pad:active, .touch-pad.pressed {
-            background: rgba(226, 232, 240, 0.3);
-            border-color: #f8fafc;
+            background: rgba(251, 191, 36, 0.28);
+            border-color: #fbbf24;
         }
 
-        /* TOUCH-STEUERUNG: LAUFEN & UMSCHAUEN (KAPITEL 2 & 3) */
+        /* TOUCH-STEUERUNG: LAUFEN */
         #walk-controls {
             position: absolute;
             inset: 0;
@@ -304,7 +319,7 @@
             height: 116px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.06);
-            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
             pointer-events: auto;
             touch-action: none;
         }
@@ -322,29 +337,15 @@
         }
         #look-zone {
             position: absolute;
-            top: 60px;
+            top: 58px;
             right: 0;
             bottom: 0;
-            width: 62%;
+            width: 66%;
             pointer-events: auto;
             touch-action: none;
         }
 
-        /* Karton-Status-Anzeige wenn man einen trägt */
-        #carrying-badge {
-            position: absolute;
-            top: 62px;
-            left: 12px;
-            background: rgba(180, 83, 9, 0.85);
-            border: 1px solid #fbbf24;
-            color: #fef3c7;
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 11.5px;
-            font-weight: 700;
-        }
-
-        /* Schwarzer Übergang & Abspann */
+        /* Schwarzblende & Ende */
         #fade-curtain {
             position: fixed;
             inset: 0;
@@ -365,6 +366,7 @@
 <body>
 
     <canvas id="game-canvas"></canvas>
+    <div id="vignette"></div>
 
     <!-- STARTBILDSCHIRM -->
     <div id="start-screen" class="screen-overlay">
@@ -389,14 +391,14 @@
             <div class="checkpoint-item" onclick="loadChapter(1)">
                 <div>
                     <div style="font-weight:700; font-size:14px;">Kapitel 1: Die Hinfahrt</div>
-                    <div style="font-size:11.5px; color:#94a3b8;">Nachtfahrt durch den Wald &amp; Einparken</div>
+                    <div style="font-size:11.5px; color:#94a3b8;">Regenfahrt durch den Wald &amp; Einparken</div>
                 </div>
                 <span>▶</span>
             </div>
             <div class="checkpoint-item" onclick="loadChapter(2)">
                 <div>
                     <div style="font-weight:700; font-size:14px;">Kapitel 2: Einzug &amp; Kartons</div>
-                    <div style="font-size:11.5px; color:#94a3b8;">5 Umzugskartons in die Zimmer bringen</div>
+                    <div style="font-size:11.5px; color:#94a3b8;">5 Kartons aus dem Kofferraum einräumen</div>
                 </div>
                 <span>▶</span>
             </div>
@@ -421,15 +423,11 @@
             </div>
             <div class="setting-row">
                 <span>Blick-Empfindlichkeit</span>
-                <input type="range" id="sens-slider" min="0.5" max="2.2" step="0.1" value="1.1" onchange="updateSettings()">
+                <input type="range" id="sens-slider" min="0.5" max="2.2" step="0.1" value="1.15" onchange="updateSettings()">
             </div>
             <div class="setting-row">
                 <span>Audio &amp; Atmosphäre</span>
                 <button class="btn-sub" id="settings-audio-btn" style="padding:6px 12px;" onclick="toggleAudio()">🔊 An</button>
-            </div>
-            <div class="setting-row" style="border:none;">
-                <span>Als App installieren</span>
-                <span style="font-size:11px; color:#94a3b8;">Chrome (⋮) $\rightarrow$ App installieren</span>
             </div>
             <button class="btn-main" style="width:100%; margin-top:12px;" onclick="closeSubModal('settings-modal')">Speichern &amp; Zurück</button>
         </div>
@@ -441,14 +439,13 @@
             <div id="mission-box">
                 <div id="mission-label">Aktuelle Mission</div>
                 <div id="mission-text">Fahre die Waldstraße entlang zum Haus</div>
+                <div id="compass-hint"></div>
             </div>
             <div class="hud-controls">
                 <button class="icon-btn" onclick="toggleFullscreen()" title="Vollbild">⛶</button>
                 <button class="icon-btn" onclick="returnToMenu()" title="Menü">☰</button>
             </div>
         </div>
-
-        <div id="carrying-badge" class="hidden">📦 Trägt Karton &rarr; <span id="target-room-name">Flur</span></div>
 
         <div id="crosshair"></div>
         <button id="interact-btn" class="hidden" onclick="triggerInteract()">Interagieren</button>
@@ -461,7 +458,7 @@
                 <div class="touch-pad" id="btn-right">▶</div>
             </div>
             <div class="drive-group">
-                <div class="touch-pad" id="btn-brake" style="font-size:13px;">BREMSE</div>
+                <div class="touch-pad" id="btn-brake" style="font-size:12px;">BREMSE</div>
                 <div class="touch-pad" id="btn-gas" style="font-size:13px;">GAS</div>
             </div>
         </div>
@@ -478,7 +475,7 @@
         <div id="ending-content" class="hidden" style="max-width:420px;">
             <div class="tag" style="display:inline-block; margin-bottom:14px;">Ende</div>
             <h2 class="serif" style="font-size:28px; color:#f8fafc; margin-bottom:12px;">Sie war nie allein.</h2>
-            <p style="font-size:14px; line-height:1.6; color:#94a3b8; margin-bottom:24px;">
+            <p style="font-size:14px; line-height:1.65; color:#94a3b8; margin-bottom:24px;">
                 Die Porzellanpuppe lag unter deiner Decke – mit glasigen Augen direkt auf dich gerichtet.
             </p>
             <button class="btn-main" onclick="location.reload()">Zurück zum Hauptmenü</button>
@@ -494,8 +491,8 @@
                 short_name: "Das Erbe",
                 start_url: window.location.href.split('#')[0],
                 display: "fullscreen",
-                background_color: "#040507",
-                theme_color: "#050608",
+                background_color: "#030406",
+                theme_color: "#040508",
                 icons: [{ src: icon, sizes: "512x512", type: "image/svg+xml" }]
             };
             const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -505,7 +502,7 @@
             document.head.appendChild(link);
         })();
 
-        // --- 2. PROZEDURALES HORROR-AUDIO (Tappsen, Flüstern, Motor, Dronen) ---
+        // --- 2. PROZEDURALES AUDIO ---
         let audioEnabled = true;
         let audioCtx = null;
         let ambientGain = null;
@@ -514,14 +511,13 @@
             if (audioCtx) return;
             try {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                // Subtiler tiefer Raumklang
                 const osc = audioCtx.createOscillator();
                 const filter = audioCtx.createBiquadFilter();
                 ambientGain = audioCtx.createGain();
                 osc.type = 'sawtooth';
-                osc.frequency.value = 46;
+                osc.frequency.value = 44;
                 filter.type = 'lowpass';
-                filter.frequency.value = 110;
+                filter.frequency.value = 105;
                 ambientGain.gain.value = audioEnabled ? 0.045 : 0;
                 osc.connect(filter);
                 filter.connect(ambientGain);
@@ -538,49 +534,41 @@
             }
         }
 
-        // Leise Kinder-Tappser auf Holzboden
         function playCreepyFootsteps() {
             if (!audioEnabled || !audioCtx) return;
-            const steps = 5;
-            for (let i = 0; i < steps; i++) {
+            for (let i = 0; i < 5; i++) {
                 setTimeout(() => {
                     if (!audioCtx) return;
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(140 - i * 8, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(45, audioCtx.currentTime + 0.08);
-                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(145 - i * 8, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(42, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.085, audioCtx.currentTime);
                     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.09);
-                }, i * 240);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.09);
+                }, i * 230);
             }
         }
 
-        // Entfernter flüsternder Ruf ("Papa...")
         function playDistantWhisper() {
             if (!audioEnabled || !audioCtx) return;
             try {
                 const osc1 = audioCtx.createOscillator();
                 const osc2 = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                osc1.type = 'sine';
-                osc2.type = 'triangle';
+                osc1.type = 'sine'; osc2.type = 'triangle';
                 osc1.frequency.setValueAtTime(340, audioCtx.currentTime);
-                osc1.frequency.linearRampToValueAtTime(260, audioCtx.currentTime + 0.9);
+                osc1.frequency.linearRampToValueAtTime(255, audioCtx.currentTime + 0.95);
                 osc2.frequency.setValueAtTime(510, audioCtx.currentTime);
-                osc2.frequency.linearRampToValueAtTime(390, audioCtx.currentTime + 0.9);
+                osc2.frequency.linearRampToValueAtTime(380, audioCtx.currentTime + 0.95);
                 gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-                gain.gain.linearRampToValueAtTime(0.045, audioCtx.currentTime + 0.35);
-                gain.gain.exponentialRampToValueAtTime(0.0005, audioCtx.currentTime + 1.1);
-                osc1.connect(gain); osc2.connect(gain);
-                gain.connect(audioCtx.destination);
+                gain.gain.linearRampToValueAtTime(0.048, audioCtx.currentTime + 0.35);
+                gain.gain.exponentialRampToValueAtTime(0.0005, audioCtx.currentTime + 1.15);
+                osc1.connect(gain); osc2.connect(gain); gain.connect(audioCtx.destination);
                 osc1.start(); osc2.start();
-                osc1.stop(audioCtx.currentTime + 1.1);
-                osc2.stop(audioCtx.currentTime + 1.1);
+                osc1.stop(audioCtx.currentTime + 1.15); osc2.stop(audioCtx.currentTime + 1.15);
             } catch (e) {}
         }
 
@@ -589,8 +577,8 @@
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(110, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.16);
+            osc.frequency.setValueAtTime(115, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(38, audioCtx.currentTime + 0.16);
             gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.17);
             osc.connect(gain); gain.connect(audioCtx.destination);
@@ -611,7 +599,6 @@
             localStorage.setItem('daserbe_save', JSON.stringify({ chapter, boxesDone }));
             document.getElementById('btn-continue').classList.remove('hidden');
         }
-
         if (localStorage.getItem('daserbe_save')) {
             document.getElementById('btn-continue').classList.remove('hidden');
         }
@@ -629,196 +616,277 @@
             document.getElementById('mission-text').textContent = text;
         }
 
-        // --- 4. THREE.JS 3D SZENE & TEXTUREN ---
+        // --- 4. THREE.JS RENDERER MIT KINO-TONEMAPPING & PBR-TEXTUREN ---
         const canvas = document.getElementById('game-canvas');
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
 
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x040609);
-        scene.fog = new THREE.FogExp2(0x06080c, 0.038);
+        scene.background = new THREE.Color(0x04060a);
+        scene.fog = new THREE.FogExp2(0x06090f, 0.032);
 
         const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 140);
-
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // Prozedurale HD-Texturen (Holz, Tapete, Karton, Asphalt)
-        function createWoodTexture() {
-            const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+        // Hochwertige PBR-Texturen inkl. Bump-Maps (fühlbare Tiefe)
+        function createPBRWood() {
+            const c = document.createElement('canvas'); c.width = 512; c.height = 512;
             const ctx = c.getContext('2d');
-            ctx.fillStyle = '#2b180e'; ctx.fillRect(0, 0, 256, 256);
-            for (let i = 0; i < 64; i++) {
-                ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.22)' : 'rgba(255,195,130,0.05)';
-                ctx.fillRect(0, i * 4, 256, 2);
+            ctx.fillStyle = '#361f12'; ctx.fillRect(0, 0, 512, 512);
+            for (let y = 0; y < 512; y += 4) {
+                ctx.fillStyle = (y % 8 === 0) ? 'rgba(0,0,0,0.28)' : 'rgba(255,190,120,0.06)';
+                ctx.fillRect(0, y, 512, 2);
             }
+            // Dielenfugen
+            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            for (let x = 0; x < 512; x += 64) ctx.fillRect(x, 0, 2, 512);
             const tex = new THREE.CanvasTexture(c);
             tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-            tex.repeat.set(6, 6);
+            tex.repeat.set(5, 5);
             return tex;
         }
 
-        function createWallpaperTexture() {
+        function createPBRWallpaper() {
             const c = document.createElement('canvas'); c.width = 256; c.height = 256;
             const ctx = c.getContext('2d');
-            ctx.fillStyle = '#1b2028'; ctx.fillRect(0, 0, 256, 256);
-            ctx.fillStyle = 'rgba(255,255,255,0.025)';
-            for (let x = 0; x < 256; x += 32) ctx.fillRect(x, 0, 12, 256);
+            ctx.fillStyle = '#1e242e'; ctx.fillRect(0, 0, 256, 256);
+            ctx.fillStyle = 'rgba(255,255,255,0.03)';
+            for (let x = 0; x < 256; x += 32) ctx.fillRect(x, 0, 14, 256);
+            // Dezentes Ornament-Muster
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.03)';
+            for (let y = 16; y < 256; y += 48) {
+                for (let x = 16; x < 256; x += 48) {
+                    ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+                }
+            }
             const tex = new THREE.CanvasTexture(c);
             tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-            tex.repeat.set(4, 2);
+            tex.repeat.set(6, 2);
+            return tex;
+        }
+
+        function createWetAsphalt() {
+            const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#11141a'; ctx.fillRect(0, 0, 256, 256);
+            for (let i = 0; i < 1800; i++) {
+                ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.25)';
+                ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+            }
+            const tex = new THREE.CanvasTexture(c);
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(4, 40);
             return tex;
         }
 
         function createCardboardTexture() {
-            const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+            const c = document.createElement('canvas'); c.width = 256; c.height = 256;
             const ctx = c.getContext('2d');
-            ctx.fillStyle = '#855832'; ctx.fillRect(0, 0, 128, 128);
-            ctx.fillStyle = '#a17348'; ctx.fillRect(0, 56, 128, 16); // Klebeband
-            ctx.strokeStyle = '#4a3019'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, 124, 124);
+            ctx.fillStyle = '#946338'; ctx.fillRect(0, 0, 256, 256);
+            ctx.fillStyle = '#b58456'; ctx.fillRect(0, 114, 256, 28); // Paketband
+            ctx.strokeStyle = '#4a3019'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, 250, 250);
             return new THREE.CanvasTexture(c);
         }
 
-        const woodTex = createWoodTexture();
-        const wallTex = createWallpaperTexture();
+        const woodTex = createPBRWood();
+        const wallTex = createPBRWallpaper();
+        const asphaltTex = createWetAsphalt();
         const boxTex = createCardboardTexture();
 
-        // --- 5. SPIELWELT AUFBAUEN ---
+        // --- 5. SPIELWELT & BELEUCHTUNG ---
         const worldGroup = new THREE.Group();
         scene.add(worldGroup);
 
-        // Lichter
-        const hemiLight = new THREE.HemisphereLight(0x334155, 0x090b10, 0.42);
+        const hemiLight = new THREE.HemisphereLight(0x475569, 0x0f131a, 0.52);
         scene.add(hemiLight);
 
-        // Taschenlampe des Spielers (Kapitel 2 & 3)
-        const flashLight = new THREE.SpotLight(0xfffbeb, 1.5, 22, Math.PI / 5, 0.5, 1.2);
+        // Taschenlampe (weicher Kegel)
+        const flashLight = new THREE.SpotLight(0xfffbeb, 1.8, 24, Math.PI / 4.2, 0.65, 1.1);
         flashLight.castShadow = true;
         camera.add(flashLight);
         camera.add(flashLight.target);
-        flashLight.target.position.set(0, -0.1, -5);
+        flashLight.target.position.set(0, -0.08, -5);
         scene.add(camera);
 
-        // Auto-Scheinwerfer (Kapitel 1)
-        const headLightL = new THREE.SpotLight(0xfef9c3, 3.2, 55, Math.PI / 4.5, 0.4, 1);
-        const headLightR = new THREE.SpotLight(0xfef9c3, 3.2, 55, Math.PI / 4.5, 0.4, 1);
+        // Auto-Scheinwerfer
+        const headLightL = new THREE.SpotLight(0xfef9c3, 3.6, 60, Math.PI / 4, 0.5, 1);
+        const headLightR = new THREE.SpotLight(0xfef9c3, 3.6, 60, Math.PI / 4, 0.5, 1);
         scene.add(headLightL, headLightL.target, headLightR, headLightR.target);
 
-        // Auto-Cockpit (Armaturenbrett & Windschutzscheiben-Rahmen)
+        // --- 6. DETAILLIERTES AUTO-COCKPIT MIT REGENTROPFEN AUF DER SCHEIBE ---
         const carCockpit = new THREE.Group();
-        const dashMat = new THREE.MeshStandardMaterial({ color: 0x0f1218, roughness: 0.8 });
-        const dash = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.45, 0.7), dashMat);
+        const dashMat = new THREE.MeshStandardMaterial({ color: 0x0c0f14, roughness: 0.6, metalness: 0.2 });
+        const dash = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.44, 0.72), dashMat);
         dash.position.set(0, -0.52, -0.75);
         carCockpit.add(dash);
 
-        const steeringWheel = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.022, 10, 24), dashMat);
-        steeringWheel.position.set(-0.36, -0.28, -0.52);
+        // Leuchtendes Tacho-Display
+        const tacho = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.32, 0.12),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+        );
+        tacho.position.set(-0.36, -0.29, -0.62);
+        tacho.rotation.x = -0.35;
+        carCockpit.add(tacho);
+
+        const steeringWheel = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.022, 12, 28), dashMat);
+        steeringWheel.position.set(-0.36, -0.28, -0.50);
         steeringWheel.rotation.x = -0.35;
         carCockpit.add(steeringWheel);
 
-        // A-Säulen links & rechts
-        const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), dashMat);
+        const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.15, 0.07), dashMat);
         pillarL.position.set(-0.92, 0.15, -0.68); pillarL.rotation.z = -0.22;
-        const pillarR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), dashMat);
+        const pillarR = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.15, 0.07), dashMat);
         pillarR.position.set(0.92, 0.15, -0.68); pillarR.rotation.z = 0.22;
         carCockpit.add(pillarL, pillarR);
+
+        // Regentropfen auf der Windschutzscheibe
+        const rainDrops3D = [];
+        const dropMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.45 });
+        for (let i = 0; i < 45; i++) {
+            const drop = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 6, 6), dropMat);
+            drop.scale.set(0.7, 2.2, 0.5);
+            drop.position.set((Math.random() - 0.5) * 1.5, (Math.random() - 0.2) * 0.8, -0.68);
+            carCockpit.add(drop);
+            rainDrops3D.push(drop);
+        }
         camera.add(carCockpit);
 
-        // Boden & Waldstraße (von Z = +120 bis Z = 0 beim Haus)
+        // --- 7. WALDSTRASSE & NATUR ---
         const ground = new THREE.Mesh(
-            new THREE.PlaneGeometry(160, 240),
-            new THREE.MeshStandardMaterial({ color: 0x0b120d, roughness: 0.95 })
+            new THREE.PlaneGeometry(180, 260),
+            new THREE.MeshStandardMaterial({ color: 0x09110c, roughness: 0.95 })
         );
         ground.rotation.x = -Math.PI / 2;
         ground.position.set(0, 0, 50);
         ground.receiveShadow = true;
         worldGroup.add(ground);
 
+        // Feuchter, leicht spiegelnder Asphalt
         const road = new THREE.Mesh(
-            new THREE.PlaneGeometry(6.4, 145),
-            new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: 0.85 })
+            new THREE.PlaneGeometry(6.6, 150),
+            new THREE.MeshStandardMaterial({
+                map: asphaltTex,
+                bumpMap: asphaltTex,
+                bumpScale: 0.03,
+                roughness: 0.32,
+                metalness: 0.25
+            })
         );
         road.rotation.x = -Math.PI / 2;
         road.position.set(0, 0.02, 62);
         road.receiveShadow = true;
         worldGroup.add(road);
 
-        // Mittelstreifen auf der Waldstraße
+        // Mittelstreifen & Leitpfosten mit Reflektoren
+        const postMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0 });
+        const reflMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
         for (let z = 12; z < 130; z += 6) {
-            const stripe = new THREE.Mesh(
-                new THREE.PlaneGeometry(0.14, 2.4),
-                new THREE.MeshBasicMaterial({ color: 0x64748b })
-            );
+            const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 2.5), new THREE.MeshBasicMaterial({ color: 0x94a3b8 }));
             stripe.rotation.x = -Math.PI / 2;
             stripe.position.set(0, 0.03, z);
             worldGroup.add(stripe);
+
+            if (z % 12 === 0) {
+                [-3.45, 3.45].forEach(px => {
+                    const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.85, 0.06), postMat);
+                    post.position.set(px, 0.42, z);
+                    const refl = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.14), reflMat);
+                    refl.position.set(px, 0.68, z + 0.032);
+                    worldGroup.add(post, refl);
+                });
+            }
         }
 
-        // Bäume entlang der Strecke
-        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x1f140d, roughness: 0.9 });
-        const leavesMat = new THREE.MeshStandardMaterial({ color: 0x08170e, roughness: 0.9 });
-        for (let z = 8; z < 135; z += 4.5) {
+        // Organische Nadelbäume
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x24170f, bumpMap: woodTex, bumpScale: 0.05, roughness: 0.9 });
+        const leavesMat = new THREE.MeshStandardMaterial({ color: 0x091a10, roughness: 0.85 });
+        for (let z = 8; z < 135; z += 4.2) {
             [-1, 1].forEach(side => {
-                const x = side * (4.6 + Math.random() * 14);
+                const x = side * (4.8 + Math.random() * 14);
                 const tree = new THREE.Group();
-                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.35, 3.5, 7), trunkMat);
-                trunk.position.y = 1.75;
-                const crown1 = new THREE.Mesh(new THREE.ConeGeometry(1.8, 4.5, 7), leavesMat);
-                crown1.position.y = 4.5;
-                const crown2 = new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.8, 7), leavesMat);
-                crown2.position.y = 6.6;
-                tree.add(trunk, crown1, crown2);
+                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.34, 3.8, 10), trunkMat);
+                trunk.position.y = 1.9;
+                tree.add(trunk);
+                for (let tier = 0; tier < 3; tier++) {
+                    const crown = new THREE.Mesh(new THREE.ConeGeometry(1.9 - tier * 0.35, 3.4, 12), leavesMat);
+                    crown.position.y = 3.6 + tier * 1.6;
+                    tree.add(crown);
+                }
                 tree.position.set(x, 0, z + (Math.random() - 0.5) * 2);
                 worldGroup.add(tree);
             });
         }
 
-        // Parkplatz-Markierung vor dem Haus (Z = 6, X = -2.2)
+        // Parkplatz-Markierung (Z = 6.8, X = -2.0)
         const parkingZone = new THREE.Mesh(
-            new THREE.RingGeometry(1.4, 1.65, 32),
+            new THREE.RingGeometry(1.5, 1.8, 36),
             new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
         );
         parkingZone.rotation.x = -Math.PI / 2;
-        parkingZone.position.set(-2.2, 0.04, 6.5);
+        parkingZone.position.set(-2.0, 0.04, 6.8);
         worldGroup.add(parkingZone);
 
-        // Geparkter Kombi mit offenem Kofferraum (ab Kapitel 2 sichtbar)
+        // --- 8. GEPARKTER KOMBI MIT OFFENEM KOFFERRAUM & SICHTBAREM KARTONSTAPEL ---
         const parkedCar = new THREE.Group();
-        const carBody = new THREE.Mesh(
-            new THREE.BoxGeometry(2.1, 1.1, 4.4),
-            new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.35 })
-        );
-        carBody.position.y = 0.75;
-        const carCabin = new THREE.Mesh(
-            new THREE.BoxGeometry(1.85, 0.75, 2.5),
-            new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 })
-        );
-        carCabin.position.set(0, 1.55, -0.2);
-        parkedCar.add(carBody, carCabin);
-        parkedCar.position.set(-2.2, 0, 6.5);
+        const carPaint = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.65, roughness: 0.25 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x05080d, metalness: 0.9, roughness: 0.1 });
+
+        const lowerBody = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.95, 4.5), carPaint);
+        lowerBody.position.y = 0.72;
+        const upperCabin = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.72, 2.7), glassMat);
+        upperCabin.position.set(0, 1.52, -0.35);
+        // Hochgeklappte Heckklappe
+        const trunkLid = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.08, 1.15), carPaint);
+        trunkLid.position.set(0, 1.98, 2.05);
+        trunkLid.rotation.x = 0.35;
+        // Kofferraum-Innenbeleuchtung
+        const trunkLight = new THREE.PointLight(0xfef3c7, 1.1, 4.5);
+        trunkLight.position.set(0, 1.65, 1.9);
+
+        parkedCar.add(lowerBody, upperCabin, trunkLid, trunkLight);
+        parkedCar.position.set(-2.0, 0, 6.8);
         parkedCar.visible = false;
         worldGroup.add(parkedCar);
 
-        // --- 6. DAS ELTERNHAUS (Z = 0 bis Z = -20) ---
+        // Die 5 sichtbaren Kartons im Kofferraum (einer nach dem anderen verschwindet beim Aufheben!)
+        const trunkBoxes = [];
+        const boxGeo = new THREE.BoxGeometry(0.56, 0.44, 0.56);
+        const boxMat = new THREE.MeshStandardMaterial({ map: boxTex, bumpMap: boxTex, bumpScale: 0.015, roughness: 0.85 });
+        const boxOffsets = [
+            [-0.42, 0.88, 1.75], [0.42, 0.88, 1.75],
+            [-0.42, 0.88, 1.15], [0.42, 0.88, 1.15],
+            [0.0, 1.32, 1.65]
+        ];
+        boxOffsets.forEach(([bx, by, bz]) => {
+            const b = new THREE.Mesh(boxGeo, boxMat);
+            b.position.set(bx, by, bz);
+            b.castShadow = true;
+            parkedCar.add(b);
+            trunkBoxes.push(b);
+        });
+
+        // --- 9. DAS ELTERNHAUS (DETAILLIERTER INNENAUSBAU) ---
         const houseGroup = new THREE.Group();
         worldGroup.add(houseGroup);
 
-        const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.85 });
-        const floorMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.75 });
+        const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, bumpMap: wallTex, bumpScale: 0.01, roughness: 0.82 });
+        const floorMat = new THREE.MeshStandardMaterial({ map: woodTex, bumpMap: woodTex, bumpScale: 0.025, roughness: 0.55 });
 
-        // Holzboden des gesamten Hauses
         const houseFloor = new THREE.Mesh(new THREE.BoxGeometry(16, 0.2, 18), floorMat);
         houseFloor.position.set(0, 0.05, -9);
         houseFloor.receiveShadow = true;
         houseGroup.add(houseFloor);
 
-        // Decke
         const houseCeiling = new THREE.Mesh(new THREE.BoxGeometry(16, 0.2, 18), wallMat);
         houseCeiling.position.set(0, 3.6, -9);
         houseGroup.add(houseCeiling);
@@ -832,85 +900,107 @@
             return m;
         }
 
-        // Außenwände mit Eingangstür-Lücke vorne (Z = 0)
-        addWall(-4.8, 1.8, 0, 6.4, 3.6, 0.3);  // Front links
-        addWall(4.8, 1.8, 0, 6.4, 3.6, 0.3);   // Front rechts
-        addWall(0, 3.0, 0, 3.2, 1.2, 0.3);     // Türsturz
-        addWall(0, 1.8, -18, 16, 3.6, 0.3);    // Rückwand
-        addWall(-8, 1.8, -9, 0.3, 3.6, 18);    // Seitenwand links
-        addWall(8, 1.8, -9, 0.3, 3.6, 18);     // Seitenwand rechts
+        // Außenwände & Innenwände mit breiten Durchgängen für flüssiges Laufen
+        addWall(-4.8, 1.8, 0, 6.4, 3.6, 0.3);
+        addWall(4.8, 1.8, 0, 6.4, 3.6, 0.3);
+        addWall(0, 3.05, 0, 3.2, 1.1, 0.3);
+        addWall(0, 1.8, -18, 16, 3.6, 0.3);
+        addWall(-8, 1.8, -9, 0.3, 3.6, 18);
+        addWall(8, 1.8, -9, 0.3, 3.6, 18);
 
-        // Innenwände für die 5 Räume (Flur, Wohnzimmer, Kinderzimmer, Küche, Schlafzimmer)
-        addWall(-2.5, 1.8, -4.5, 0.25, 3.6, 5.5); // Trennwand links vorne (Wohnzimmer)
-        addWall(2.5, 1.8, -4.5, 0.25, 3.6, 5.5);  // Trennwand rechts vorne (Küche)
-        addWall(-2.5, 1.8, -13.5, 0.25, 3.6, 5.5);// Trennwand links hinten (Kinderzimmer)
-        addWall(2.5, 1.8, -13.5, 0.25, 3.6, 5.5); // Trennwand rechts hinten (Schlafzimmer)
+        addWall(-2.5, 1.8, -4.2, 0.25, 3.6, 5.2);
+        addWall(2.5, 1.8, -4.2, 0.25, 3.6, 5.2);
+        addWall(-2.5, 1.8, -13.8, 0.25, 3.6, 5.2);
+        addWall(2.5, 1.8, -13.8, 0.25, 3.6, 5.2);
 
-        // Gedimmte Deckenlampen in den Räumen
-        const roomLights = [
-            [0, 3.2, -2.5], [-5.2, 3.2, -4.5], [5.2, 3.2, -4.5],
-            [-5.2, 3.2, -13.5], [5.2, 3.2, -13.5]
-        ];
-        roomLights.forEach(([lx, ly, lz]) => {
-            const pt = new THREE.PointLight(0xffedd5, 0.65, 9);
+        // Warmes Raumlicht
+        [[0, 3.2, -2.5], [-5.2, 3.2, -4.5], [5.2, 3.2, -4.5], [-5.2, 3.2, -13.5], [5.2, 3.2, -13.5]].forEach(([lx, ly, lz]) => {
+            const pt = new THREE.PointLight(0xffedd5, 0.78, 10);
             pt.position.set(lx, ly, lz);
             houseGroup.add(pt);
         });
 
-        // Möbel: Bett im Schlafzimmer (X = 5.6, Z = -15.5)
+        // Einrichtung: Teppiche, Bilderrahmen, Kommoden & Doppelbett
+        const rugMat = new THREE.MeshStandardMaterial({ color: 0x4c141c, roughness: 0.95 });
+        const hallRug = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 12), rugMat);
+        hallRug.rotation.x = -Math.PI / 2;
+        hallRug.position.set(0, 0.16, -8.5);
+        houseGroup.add(hallRug);
+
+        // Bilderrahmen an den Wänden
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x78350f, metalness: 0.4, roughness: 0.4 });
+        const picMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
+        [[-2.35, 1.9, -3.5, Math.PI / 2], [2.35, 1.9, -12.5, -Math.PI / 2], [0, 1.95, -17.8, 0]].forEach(([fx, fy, fz, ry]) => {
+            const frame = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.85, 0.06), frameMat);
+            const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.68), picMat);
+            pic.position.z = 0.035;
+            frame.add(pic);
+            frame.position.set(fx, fy, fz);
+            frame.rotation.y = ry;
+            houseGroup.add(frame);
+        });
+
+        // Doppelbett im Schlafzimmer (X = 5.5, Z = -15.5)
         const bedGroup = new THREE.Group();
-        const bedFrame = new THREE.Mesh(
-            new THREE.BoxGeometry(2.2, 0.55, 2.6),
-            new THREE.MeshStandardMaterial({ color: 0x2d180e, roughness: 0.7 })
-        );
+        const bedWood = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 });
+        const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.55, 2.6), bedWood);
         bedFrame.position.y = 0.3;
-        const mattress = new THREE.Mesh(
-            new THREE.BoxGeometry(2.0, 0.25, 2.4),
-            new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 })
-        );
-        mattress.position.y = 0.65;
-        const pillow = new THREE.Mesh(
-            new THREE.BoxGeometry(0.75, 0.16, 0.45),
-            new THREE.MeshStandardMaterial({ color: 0xf8fafc })
-        );
-        pillow.position.set(-0.45, 0.82, -0.85);
-        bedGroup.add(bedFrame, mattress, pillow);
-        bedGroup.position.set(5.6, 0, -15.5);
+        const headboard = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.35, 0.15), bedWood);
+        headboard.position.set(0, 0.75, -1.25);
+        const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.25, 2.4), new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.9 }));
+        mattress.position.y = 0.66;
+        const blanket = new THREE.Mesh(new THREE.BoxGeometry(2.14, 0.27, 1.65), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.95 }));
+        blanket.position.set(0, 0.67, 0.35);
+        const pillowL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.16, 0.45), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+        pillowL.position.set(-0.48, 0.83, -0.85);
+        const pillowR = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.16, 0.45), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+        pillowR.position.set(0.48, 0.83, -0.85);
+        bedGroup.add(bedFrame, headboard, mattress, blanket, pillowL, pillowR);
+        bedGroup.position.set(5.5, 0, -15.5);
         houseGroup.add(bedGroup);
 
-        // --- 7. DIE PORZELLANPUPPE (3D-MODELL) ---
+        // --- 10. DETAILLIERTE PORZELLANPUPPE ---
         const doll = new THREE.Group();
         const dressMat = new THREE.MeshStandardMaterial({ color: 0x4c1d24, roughness: 0.85 });
-        const skinMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 });
-        const hairMat = new THREE.MeshStandardMaterial({ color: 0x0f0d0c, roughness: 0.9 });
-        const eyeMat = new THREE.MeshBasicMaterial({ color: 0x020305 });
+        const laceMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.7 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.22, metalness: 0.08 }); // Porzellan-Glanz
+        const hairMat = new THREE.MeshStandardMaterial({ color: 0x120e0c, roughness: 0.85 });
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0x020305, roughness: 0.05, metalness: 0.3 });
 
-        const dress = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.55, 14), dressMat);
+        const dress = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.56, 20), dressMat);
         dress.position.y = 0.28;
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), skinMat);
-        head.position.y = 0.64;
-        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.148, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMat);
-        hair.position.y = 0.65;
-        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat);
-        eyeL.position.set(-0.048, 0.65, 0.125);
-        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat);
-        eyeR.position.set(0.048, 0.65, 0.125);
-        const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.28), skinMat);
-        armL.position.set(-0.18, 0.44, 0.08); armL.rotation.set(0.7, 0, 0.3);
-        const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.28), skinMat);
-        armR.position.set(0.18, 0.44, 0.08); armR.rotation.set(0.7, 0, -0.3);
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.022, 10, 20), laceMat);
+        collar.rotation.x = Math.PI / 2;
+        collar.position.y = 0.53;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.135, 24, 24), skinMat);
+        head.position.y = 0.65;
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.144, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+        hair.position.y = 0.66;
+        // Zöpfe links & rechts
+        const braidL = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.24, 10), hairMat);
+        braidL.position.set(-0.14, 0.56, 0.02); braidL.rotation.z = 0.18;
+        const braidR = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.24, 10), hairMat);
+        braidR.position.set(0.14, 0.56, 0.02); braidR.rotation.z = -0.18;
 
-        doll.add(dress, head, hair, eyeL, eyeR, armL, armR);
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), eyeMat);
+        eyeL.position.set(-0.048, 0.66, 0.12);
+        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), eyeMat);
+        eyeR.position.set(0.048, 0.66, 0.12);
+        const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.28, 10), skinMat);
+        armL.position.set(-0.17, 0.44, 0.08); armL.rotation.set(0.7, 0, 0.3);
+        const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.28, 10), skinMat);
+        armR.position.set(0.17, 0.44, 0.08); armR.rotation.set(0.7, 0, -0.3);
+
+        doll.add(dress, collar, head, hair, braidL, braidR, eyeL, eyeR, armL, armR);
         houseGroup.add(doll);
 
-        // Die unheimlichen Positionen der Puppe im Verlauf der Mission
         const DOLL_SPOTS = [
-            { pos: [1.1, 0.1, -0.6], rotY: -0.4 },     // 0: Direkt bei der Haustür am Eingang
-            { pos: [-2.2, 0.1, -4.5], rotY: 1.5 },     // 1: Am Durchgang zum Wohnzimmer
-            { pos: [0.0, 0.1, -9.2], rotY: 0.0 },      // 2: Mitten im dunklen Flur
-            { pos: [-2.3, 0.1, -13.2], rotY: 1.2 },    // 3: Vor Emmas Kinderzimmer
-            { pos: [2.3, 0.1, -13.2], rotY: -1.3 },    // 4: Vor deiner Schlafzimmertür
-            { pos: [5.95, 0.78, -16.2], rotY: -1.57 }  // 5: Im Bett neben dir!
+            { pos: [1.15, 0.1, -0.65], rotY: -0.45 },     // 0: Haustür am Eingang
+            { pos: [-2.25, 0.1, -4.5], rotY: 1.5 },      // 1: Wohnzimmer-Durchgang
+            { pos: [0.0, 0.1, -9.0], rotY: 0.0 },        // 2: Mitten im Flur
+            { pos: [-2.25, 0.1, -13.2], rotY: 1.2 },     // 3: Vor Emmas Zimmer
+            { pos: [2.25, 0.1, -13.2], rotY: -1.3 },     // 4: Vor dem Schlafzimmer
+            { pos: [5.95, 0.80, -16.2], rotY: -1.57 }    // 5: Mit im Bett!
         ];
 
         function placeDoll(stage) {
@@ -918,70 +1008,57 @@
             doll.position.set(s.pos[0], s.pos[1], s.pos[2]);
             doll.rotation.set(0, s.rotY, 0);
             if (stage === 5) {
-                // Liegend im Bett neben dem Spieler
                 doll.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
             }
         }
         placeDoll(0);
 
-        // --- 8. KARTONS & ZIELZONEN (MISSION) ---
+        // --- 11. MISSIONEN, ZIELZONE & TRAGE-KARTON ---
         const MISSIONS = [
-            { room: "Flur", targetPos: new THREE.Vector3(0, 0.2, -3.2) },
-            { room: "Wohnzimmer", targetPos: new THREE.Vector3(-5.2, 0.2, -4.5) },
-            { room: "Emmas Zimmer", targetPos: new THREE.Vector3(-5.2, 0.2, -13.5) },
-            { room: "Küche", targetPos: new THREE.Vector3(5.2, 0.2, -4.5) },
-            { room: "Schlafzimmer", targetPos: new THREE.Vector3(4.5, 0.2, -12.5) }
+            { room: "Flur", targetPos: new THREE.Vector3(0, 0.18, -3.2) },
+            { room: "Wohnzimmer", targetPos: new THREE.Vector3(-5.2, 0.18, -4.5) },
+            { room: "Emmas Zimmer", targetPos: new THREE.Vector3(-5.2, 0.18, -13.5) },
+            { room: "Küche", targetPos: new THREE.Vector3(5.2, 0.18, -4.5) },
+            { room: "Schlafzimmer", targetPos: new THREE.Vector3(4.5, 0.18, -12.5) }
         ];
 
-        // Leuchtender Zielmarker auf dem Boden
         const dropMarker = new THREE.Mesh(
-            new THREE.RingGeometry(0.55, 0.75, 28),
+            new THREE.RingGeometry(0.65, 0.88, 36),
             new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
         );
         dropMarker.rotation.x = -Math.PI / 2;
         dropMarker.visible = false;
         houseGroup.add(dropMarker);
 
-        // Karton am Kofferraum
-        const trunkBox = new THREE.Mesh(
-            new THREE.BoxGeometry(0.65, 0.5, 0.65),
-            new THREE.MeshStandardMaterial({ map: boxTex })
-        );
-        trunkBox.position.set(-2.2, 0.9, 8.7);
-        trunkBox.visible = false;
-        worldGroup.add(trunkBox);
-
-        // Karton in den Händen des Spielers
         const heldBox = new THREE.Mesh(
-            new THREE.BoxGeometry(0.45, 0.35, 0.45),
-            new THREE.MeshStandardMaterial({ map: boxTex })
+            new THREE.BoxGeometry(0.42, 0.32, 0.42),
+            boxMat
         );
-        heldBox.position.set(0, -0.34, -0.62);
+        heldBox.position.set(0, -0.35, -0.60);
         heldBox.visible = false;
         camera.add(heldBox);
 
         const placedBoxes = [];
 
-        // --- 9. SPIELZUSTAND & KAPITEL-LOGIK ---
+        // --- 12. SPIELZUSTAND & LOGIK ---
         const state = {
-            chapter: 0, // 0 = Menü, 1 = Autofahrt, 2 = Kartons schleppen, 3 = Ins Bett gehen, 4 = Bett-Szene
-            carPos: new THREE.Vector3(0, 1.35, 95),
+            chapter: 0,
+            carPos: new THREE.Vector3(0, 1.35, 92),
             carSpeed: 0,
             carSteer: 0,
-            playerPos: new THREE.Vector3(-2.2, 1.65, 9.8),
+            playerPos: new THREE.Vector3(-2.0, 1.65, 10.6),
             yaw: 0,
             pitch: 0,
             boxesDelivered: 0,
             carryingBox: false,
             activeInteract: null,
-            sensitivity: 1.1,
+            sensitivity: 1.15,
             bedTurnProgress: 0
         };
 
         function updateSettings() {
             state.sensitivity = parseFloat(document.getElementById('sens-slider').value);
         }
-
         function openSubModal(id) { document.getElementById(id).classList.remove('hidden'); }
         function closeSubModal(id) { document.getElementById(id).classList.add('hidden'); }
 
@@ -1004,9 +1081,13 @@
             try {
                 const saved = JSON.parse(localStorage.getItem('daserbe_save'));
                 loadChapter(saved.chapter || 1, saved.boxesDone || 0);
-            } catch (e) {
-                loadChapter(1);
-            }
+            } catch (e) { loadChapter(1); }
+        }
+
+        function updateTrunkBoxesVisibility() {
+            trunkBoxes.forEach((b, idx) => {
+                b.visible = (idx >= state.boxesDelivered && !(idx === state.boxesDelivered && state.carryingBox));
+            });
         }
 
         function loadChapter(chap, boxesDone = 0) {
@@ -1016,7 +1097,6 @@
             setTimeout(() => startEl.classList.add('hidden'), 500);
             document.getElementById('hud').classList.remove('hidden');
 
-            // Alte abgelegte Kartons entfernen
             placedBoxes.forEach(b => houseGroup.remove(b));
             placedBoxes.length = 0;
 
@@ -1024,62 +1104,57 @@
             state.boxesDelivered = boxesDone;
             state.carryingBox = false;
             heldBox.visible = false;
-            document.getElementById('carrying-badge').classList.add('hidden');
 
             if (chap === 1) {
-                // Hinfahrt
                 carCockpit.visible = true;
                 flashLight.visible = false;
                 headLightL.visible = true;
                 headLightR.visible = true;
                 parkedCar.visible = false;
-                trunkBox.visible = false;
                 dropMarker.visible = false;
                 parkingZone.visible = true;
 
-                state.carPos.set(0, 1.35, 92);
+                state.carPos.set(0, 1.35, 90);
                 state.carSpeed = 0;
                 state.yaw = 0;
                 state.pitch = -0.04;
 
                 document.getElementById('drive-controls').classList.remove('hidden');
                 document.getElementById('walk-controls').classList.add('hidden');
-                setMission("Fahre durch den Wald & parke am Haus ein");
+                setMission("Fahre durch den Wald & parke im gelben Kreis ein");
                 showSubtitle("Emma (hinten): „Papa… ist es noch weit bis zu Omas Haus?“", 5000);
                 saveProgress(1, 0);
             } else if (chap === 2) {
-                // Kartons ausladen
                 carCockpit.visible = false;
                 flashLight.visible = true;
                 headLightL.visible = false;
                 headLightR.visible = false;
                 parkedCar.visible = true;
                 parkingZone.visible = false;
-                trunkBox.visible = true;
                 dropMarker.visible = false;
 
-                state.playerPos.set(-2.2, 1.65, 10.6);
+                state.playerPos.set(-2.0, 1.65, 10.6);
                 state.yaw = 0;
-                state.pitch = 0;
+                state.pitch = -0.05;
                 placeDoll(boxesDone);
+                updateTrunkBoxesVisibility();
 
                 document.getElementById('drive-controls').classList.add('hidden');
                 document.getElementById('walk-controls').classList.remove('hidden');
                 setMission(`Kartons einräumen (${boxesDone} / 5)`);
-                showSubtitle("Hol die Umzugskartons aus dem Kofferraum und bring sie ins Haus.", 4500);
+                showSubtitle("Hol einen Karton aus dem offenen Kofferraum vor dir.", 4500);
                 saveProgress(2, boxesDone);
             } else if (chap === 3) {
-                // Ins Bett gehen
                 carCockpit.visible = false;
                 flashLight.visible = true;
                 headLightL.visible = false;
                 headLightR.visible = false;
                 parkedCar.visible = true;
                 parkingZone.visible = false;
-                trunkBox.visible = false;
                 dropMarker.visible = false;
 
                 state.boxesDelivered = 5;
+                updateTrunkBoxesVisibility();
                 placeDoll(4);
                 state.playerPos.set(0, 1.65, -8.5);
                 state.yaw = -0.5;
@@ -1093,7 +1168,7 @@
             }
         }
 
-        // --- 10. TOUCH-STEUERUNG ---
+        // --- 13. TOUCH-STEUERUNG & DIREKT-TIPP ---
         const driveInput = { left: false, right: false, gas: false, brake: false };
         function bindDriveBtn(id, key) {
             const el = document.getElementById(id);
@@ -1108,7 +1183,6 @@
         bindDriveBtn('btn-gas', 'gas');
         bindDriveBtn('btn-brake', 'brake');
 
-        // Virtueller Joystick links (Laufen)
         const joyState = { active: false, id: null, dx: 0, dy: 0 };
         const joyZone = document.getElementById('joystick-zone');
         const joyKnob = document.getElementById('joystick-knob');
@@ -1126,8 +1200,9 @@
                 const my = e.clientY - lookState.lastY;
                 lookState.lastX = e.clientX;
                 lookState.lastY = e.clientY;
-                state.yaw -= mx * 0.0045 * state.sensitivity;
-                state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - my * 0.004 * state.sensitivity));
+                if (Math.hypot(mx, my) > 2) lookState.moved = true;
+                state.yaw -= mx * 0.0046 * state.sensitivity;
+                state.pitch = Math.max(-1.05, Math.min(1.05, state.pitch - my * 0.004 * state.sensitivity));
             }
         });
         window.addEventListener('pointerup', (e) => {
@@ -1137,6 +1212,10 @@
                 joyKnob.style.transform = 'translate(0px, 0px)';
             }
             if (lookState.active && e.pointerId === lookState.id) {
+                // Kurzes Antippen auf den Bildschirm löst auch direkt Interaktion aus!
+                if (!lookState.moved && state.activeInteract) {
+                    triggerInteract();
+                }
                 lookState.active = false;
             }
         });
@@ -1155,59 +1234,54 @@
             joyState.dy = dy / maxR;
         }
 
-        // Rechte Bildschirmhälfte (Umschauen)
-        const lookState = { active: false, id: null, lastX: 0, lastY: 0 };
+        const lookState = { active: false, id: null, lastX: 0, lastY: 0, moved: false };
         document.getElementById('look-zone').addEventListener('pointerdown', (e) => {
             e.preventDefault();
             lookState.active = true;
             lookState.id = e.pointerId;
             lookState.lastX = e.clientX;
             lookState.lastY = e.clientY;
+            lookState.moved = false;
         });
 
-        // --- 11. INTERAKTIONEN (KARTON AUFHEBEN, ABLEGEN, SCHLAFEN) ---
+        // --- 14. INTERAKTIONEN ---
         function triggerInteract() {
             if (!state.activeInteract) return;
 
             if (state.activeInteract === 'pickup_box') {
                 playBoxSound();
                 state.carryingBox = true;
-                trunkBox.visible = false;
                 heldBox.visible = true;
+                updateTrunkBoxesVisibility();
                 const target = MISSIONS[state.boxesDelivered];
                 dropMarker.position.copy(target.targetPos);
                 dropMarker.visible = true;
-                document.getElementById('target-room-name').textContent = target.room;
-                document.getElementById('carrying-badge').classList.remove('hidden');
-                showSubtitle(`Bring den Karton ins ${target.room}.`, 3200);
+                setMission(`Bring den Karton ins ${target.room}`);
+                showSubtitle(`Bring den Karton ins ${target.room}.`, 3000);
             } else if (state.activeInteract === 'drop_box') {
                 playBoxSound();
                 state.carryingBox = false;
                 heldBox.visible = false;
                 dropMarker.visible = false;
-                document.getElementById('carrying-badge').classList.add('hidden');
 
-                // Abgelegten Karton im Zimmer platzieren
-                const placed = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.55, 0.45, 0.55),
-                    new THREE.MeshStandardMaterial({ map: boxTex })
-                );
+                const placed = new THREE.Mesh(boxGeo, boxMat);
                 const tPos = MISSIONS[state.boxesDelivered].targetPos;
-                placed.position.set(tPos.x + (Math.random() - 0.5) * 0.4, 0.35, tPos.z);
+                placed.position.set(tPos.x + (Math.random() - 0.5) * 0.4, 0.38, tPos.z);
+                placed.castShadow = true;
                 houseGroup.add(placed);
                 placedBoxes.push(placed);
 
                 state.boxesDelivered++;
+                updateTrunkBoxesVisibility();
                 saveProgress(2, state.boxesDelivered);
-
-                // Puppe versetzt sich unbemerkt & unheimliche Geräusche treten auf!
                 placeDoll(state.boxesDelivered);
+
                 if (state.boxesDelivered === 1) {
                     playCreepyFootsteps();
                     showSubtitle("Ein leises Tappsen auf den alten Holzdielen…", 3800);
                 } else if (state.boxesDelivered === 2) {
                     playDistantWhisper();
-                    showSubtitle("Ein schwaches Flüstern aus dem Flur: „Papa…?“ – Aber Emma ist oben.", 4500);
+                    showSubtitle("Ein schwaches Flüstern: „Papa…?“ – Aber Emma ist oben.", 4500);
                 } else if (state.boxesDelivered === 3) {
                     playCreepyFootsteps();
                     showSubtitle("Saß die alte Puppe vorhin nicht noch vorne an der Haustür…?", 4500);
@@ -1217,28 +1291,44 @@
                 }
 
                 if (state.boxesDelivered < 5) {
-                    trunkBox.visible = true;
-                    setMission(`Kartons einräumen (${state.boxesDelivered} / 5)`);
+                    setMission(`Hol den nächsten Karton (${state.boxesDelivered} / 5)`);
                 } else {
-                    // Alle 5 Kartons eingeräumt -> Kapitel 3
                     state.chapter = 3;
                     saveProgress(3, 5);
                     setMission("Geh ins Schlafzimmer (hinten rechts) und leg dich schlafen");
                     showSubtitle("Alle Kartons sind drin. Zeit, endlich ins Bett zu gehen.", 4500);
                 }
             } else if (state.activeInteract === 'sleep_bed') {
-                // FINALE: Ins Bett legen und zur Seite drehen -> Puppe liegt neben dir!
                 state.chapter = 4;
                 state.bedTurnProgress = 0;
-                placeDoll(5); // Puppe direkt neben das Kopfkissen im Bett legen!
+                placeDoll(5);
                 document.getElementById('walk-controls').classList.add('hidden');
                 document.getElementById('interact-btn').classList.add('hidden');
+                document.getElementById('compass-hint').textContent = '';
                 setMission("");
                 showSubtitle("Du legst dich unter die Decke und drehst dich zur Seite…", 3500);
             }
         }
 
-        // --- 12. HAUPTSCHLEIFE (UPDATE & RENDER) ---
+        // --- 15. KOMPASS-RICHTUNGSHINWEIS ---
+        function updateCompassHint(targetVec) {
+            const el = document.getElementById('compass-hint');
+            if (!targetVec) { el.textContent = ''; return; }
+            const dx = targetVec.x - state.playerPos.x;
+            const dz = targetVec.z - state.playerPos.z;
+            const targetAngle = Math.atan2(-dx, -dz);
+            let diff = targetAngle - state.yaw;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+
+            const dist = Math.round(Math.hypot(dx, dz));
+            let arrow = '↑ Vor dir';
+            if (diff > 0.55) arrow = '↖ Links drehen';
+            else if (diff < -0.55) arrow = '↗ Rechts drehen';
+            el.textContent = `${arrow} (${dist}m)`;
+        }
+
+        // --- 16. HAUPTSCHLEIFE ---
         const clock = new THREE.Clock();
 
         function animate() {
@@ -1246,17 +1336,22 @@
             const dt = Math.min(clock.getDelta(), 0.05);
             const elapsed = clock.getElapsedTime();
 
-            // Pulsieren des Zielmarkers
             if (dropMarker.visible) {
                 const s = 1 + Math.sin(elapsed * 4) * 0.12;
                 dropMarker.scale.set(s, s, 1);
             }
 
-            // --- KAPITEL 1: AUTOFAHRT ---
+            // KAPITEL 1: AUTOFAHRT
             if (state.chapter === 1) {
-                if (driveInput.gas) state.carSpeed = Math.min(14, state.carSpeed + 9 * dt);
-                else if (driveInput.brake) state.carSpeed = Math.max(-4, state.carSpeed - 14 * dt);
-                else state.carSpeed *= 0.96;
+                // Regentropfen auf Scheibe bewegen
+                rainDrops3D.forEach(d => {
+                    d.position.y -= 0.18 * dt;
+                    if (d.position.y < -0.25) d.position.y = 0.55;
+                });
+
+                if (driveInput.gas) state.carSpeed = Math.min(14.5, state.carSpeed + 9.5 * dt);
+                else if (driveInput.brake) state.carSpeed = Math.max(-4, state.carSpeed - 15 * dt);
+                else state.carSpeed *= 0.95;
 
                 let targetSteer = 0;
                 if (driveInput.left) targetSteer = 1;
@@ -1271,9 +1366,8 @@
                 state.carPos.x -= Math.sin(state.yaw) * state.carSpeed * dt;
                 state.carPos.z -= Math.cos(state.yaw) * state.carSpeed * dt;
                 state.carPos.x = Math.max(-4.5, Math.min(4.5, state.carPos.x));
-                state.carPos.z = Math.max(5.5, Math.min(115, state.carPos.z));
+                state.carPos.z = Math.max(6.2, Math.min(115, state.carPos.z));
 
-                // Leichtes Motor-Rütteln
                 camera.position.set(
                     state.carPos.x - 0.35,
                     state.carPos.y + Math.sin(elapsed * 28) * 0.004,
@@ -1283,7 +1377,6 @@
                 camera.rotation.y = state.yaw;
                 camera.rotation.x = state.pitch;
 
-                // Scheinwerfer mitführen
                 const fwdX = -Math.sin(state.yaw);
                 const fwdZ = -Math.cos(state.yaw);
                 headLightL.position.set(state.carPos.x - 0.7, 0.85, state.carPos.z - 1.2);
@@ -1291,77 +1384,77 @@
                 headLightL.target.position.set(state.carPos.x + fwdX * 18, 0.2, state.carPos.z + fwdZ * 18);
                 headLightR.target.position.set(state.carPos.x + fwdX * 18, 0.2, state.carPos.z + fwdZ * 18);
 
-                // Dialog während der Fahrt
-                if (state.carPos.z < 55 && state.carPos.z > 52) {
+                updateCompassHint(new THREE.Vector3(-2.0, 0, 6.8));
+
+                if (state.carPos.z < 52 && state.carPos.z > 49) {
                     showSubtitle("Du: „Gleich da, Schatz. Hier haben Mama und ihre Eltern früher gewohnt.“", 4500);
                 }
 
-                // Prüfen ob beim Haus eingeparkt (Z <= 9.5)
-                if (state.carPos.z <= 9.5 && Math.abs(state.carSpeed) < 2.2) {
+                if (state.carPos.z <= 10.2 && Math.abs(state.carSpeed) < 2.8) {
                     const curtain = document.getElementById('fade-curtain');
                     curtain.style.opacity = '1';
                     state.chapter = 99;
                     setTimeout(() => {
                         loadChapter(2, 0);
                         curtain.style.opacity = '0';
-                    }, 1200);
+                    }, 1100);
                 }
             }
 
-            // --- KAPITEL 2 & 3: ZU FUSS IM HAUS ---
+            // KAPITEL 2 & 3: LAUFEN
             if (state.chapter === 2 || state.chapter === 3) {
-                const moveSpeed = 3.6;
+                const moveSpeed = 3.8;
                 const sinY = Math.sin(state.yaw);
                 const cosY = Math.cos(state.yaw);
-
                 const forward = -joyState.dy;
                 const strafe = joyState.dx;
 
                 let nextX = state.playerPos.x + (-sinY * forward + cosY * strafe) * moveSpeed * dt;
                 let nextZ = state.playerPos.z + (-cosY * forward - sinY * strafe) * moveSpeed * dt;
 
-                // Außenbegrenzung (Hof + Hausinnenraum)
                 nextX = Math.max(-7.3, Math.min(7.3, nextX));
-                nextZ = Math.max(-17.2, Math.min(12.5, nextZ));
+                nextZ = Math.max(-17.2, Math.min(12.2, nextZ));
 
-                // Kollision mit vorderer Hauswand (nur durch die Haustür zwischen X -1.4 und +1.4)
-                if (Math.abs(nextZ) < 0.45 && Math.abs(nextX) > 1.35) {
-                    nextZ = state.playerPos.z;
-                }
-                // Innenwand-Kollisionen (Durchgänge jeweils in der Mitte bei Z = -8.5 offen lassen)
-                if (Math.abs(nextX + 2.5) < 0.42 && (nextZ > -7.2 || nextZ < -10.8)) nextX = state.playerPos.x;
-                if (Math.abs(nextX - 2.5) < 0.42 && (nextZ > -7.2 || nextZ < -10.8)) nextX = state.playerPos.x;
+                // Große, flüssige Türöffnungen
+                if (Math.abs(nextZ) < 0.42 && Math.abs(nextX) > 1.5) nextZ = state.playerPos.z;
+                if (Math.abs(nextX + 2.5) < 0.38 && (nextZ > -6.8 || nextZ < -11.2)) nextX = state.playerPos.x;
+                if (Math.abs(nextX - 2.5) < 0.38 && (nextZ > -6.8 || nextZ < -11.2)) nextX = state.playerPos.x;
 
                 state.playerPos.x = nextX;
                 state.playerPos.z = nextZ;
 
-                // Sanftes Kopfwiegen beim Gehen
                 const walking = Math.hypot(joyState.dx, joyState.dy) > 0.15;
-                const bobY = walking ? Math.sin(elapsed * 9) * 0.035 : 0;
+                const bobY = walking ? Math.sin(elapsed * 9) * 0.032 : 0;
 
                 camera.position.set(state.playerPos.x, state.playerPos.y + bobY, state.playerPos.z);
                 camera.rotation.order = 'YXZ';
                 camera.rotation.y = state.yaw;
                 camera.rotation.x = state.pitch;
 
-                // Interaktionsprüfung
                 const btn = document.getElementById('interact-btn');
                 const cross = document.getElementById('crosshair');
                 state.activeInteract = null;
 
                 if (state.chapter === 2) {
-                    if (!state.carryingBox && trunkBox.visible && state.playerPos.distanceTo(trunkBox.position) < 2.2) {
-                        state.activeInteract = 'pickup_box';
-                        btn.textContent = '📦 Karton nehmen';
-                    } else if (state.carryingBox) {
+                    const trunkTarget = new THREE.Vector3(-2.0, 0.8, 8.8);
+                    if (!state.carryingBox) {
+                        updateCompassHint(trunkTarget);
+                        if (Math.hypot(state.playerPos.x - trunkTarget.x, state.playerPos.z - trunkTarget.z) < 2.6) {
+                            state.activeInteract = 'pickup_box';
+                            btn.textContent = '📦 Karton nehmen';
+                        }
+                    } else {
                         const target = MISSIONS[state.boxesDelivered].targetPos;
-                        if (Math.hypot(state.playerPos.x - target.x, state.playerPos.z - target.z) < 1.8) {
+                        updateCompassHint(target);
+                        if (Math.hypot(state.playerPos.x - target.x, state.playerPos.z - target.z) < 2.1) {
                             state.activeInteract = 'drop_box';
                             btn.textContent = `📥 Karton in ${MISSIONS[state.boxesDelivered].room} abstellen`;
                         }
                     }
                 } else if (state.chapter === 3) {
-                    if (Math.hypot(state.playerPos.x - 5.2, state.playerPos.z + 15.0) < 2.3) {
+                    const bedTarget = new THREE.Vector3(5.2, 0.8, -15.0);
+                    updateCompassHint(bedTarget);
+                    if (Math.hypot(state.playerPos.x - bedTarget.x, state.playerPos.z - bedTarget.z) < 2.6) {
                         state.activeInteract = 'sleep_bed';
                         btn.textContent = '🛏️ Ins Bett legen';
                     }
@@ -1376,20 +1469,18 @@
                 }
             }
 
-            // --- KAPITEL 4: FINALE IM BETT (UMDREHEN ZUR PUPPE) ---
+            // KAPITEL 4: FINALE IM BETT
             if (state.chapter === 4) {
-                state.bedTurnProgress = Math.min(1, state.bedTurnProgress + dt * 0.28);
+                state.bedTurnProgress = Math.min(1, state.bedTurnProgress + dt * 0.26);
                 const ease = state.bedTurnProgress * state.bedTurnProgress * (3 - 2 * state.bedTurnProgress);
 
-                // Spieler liegt auf dem Bett (X = 5.1, Y = 0.98, Z = -15.6) und dreht den Kopf nach rechts (yaw = -1.55) zur Puppe!
-                camera.position.set(5.05, 0.98, -15.8);
+                camera.position.set(5.05, 0.99, -15.8);
                 camera.rotation.order = 'YXZ';
                 camera.rotation.y = -0.2 - ease * 1.38;
-                camera.rotation.x = -0.08 * ease;
-                camera.rotation.z = 0.45 * ease; // Kopf auf dem Kissen liegend
+                camera.rotation.x = -0.06 * ease;
+                camera.rotation.z = 0.45 * ease;
 
-                // Taschenlampe beleuchtet direkt das Gesicht der Puppe im Bett
-                flashLight.intensity = 2.4;
+                flashLight.intensity = 2.6;
 
                 if (state.bedTurnProgress >= 1) {
                     state.chapter = 5;
